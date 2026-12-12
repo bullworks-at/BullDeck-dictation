@@ -1,0 +1,20 @@
+{
+  "Name": "Dictation",
+  "Version": "1.0.0.0",
+  "Author": "bullworks-at",
+  "URL": "https://github.com/bullworks-at/BullDeck-dictation",
+  "Description": "Taste gedrückt halten und sprechen: Das Diktieren von Windows (Win+H) schreibt den Text dort, wo gerade der Cursor steht.",
+  "Icon": "imgs/plugin",
+  "Category": "Dictation",
+  "CategoryIcon": "imgs/plugin",
+  "CodePath": "Dictation.exe",
+  "PropertyInspectorPath": "pi.html",
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.4" },
+  "OS": [ { "Platform": "windows", "MinimumVersion": "10" } ],
+  "Actions": [
+    { "UUID": "com.github.bullworks-at.dictation.dictate", "Name": "Diktieren", "Icon": "imgs/dictate",
+      "Tooltip": "Gedrückt halten und sprechen – der Text erscheint dort, wo der Cursor steht", "Controllers": [ "Keypad" ],
+      "States": [ { "Image": "imgs/key-dictate", "ShowTitle": false } ] }
+  ]
+}
