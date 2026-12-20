@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <style>
-  body { margin: 0; padding: 14px 16px; background: #2D2D2D; color: #E6E6E6; font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+  body { margin: 0; padding: 14px 22px; background: transparent; color: #1D2025; font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
   .f { margin-bottom: 12px; }
-  label.l { display: block; margin-bottom: 4px; color: #C8C8C8; }
-  select, input[type=text] { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #4A4A4A; border-radius: 5px; background: #3D3D3D; color: #F0F0F0; font: inherit; }
+  label.l { display: block; margin-bottom: 5px; color: #1D2025; font-weight: 600; font-size: 14px; }
+  select, input[type=text] { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #CDD1D7; border-radius: 6px; background: #fff; color: #1D2025; font: inherit; }
   input[type=range] { width: 100%; accent-color: #56B4E9; }
-  .help { color: #9A9A9A; font-size: 12px; margin-top: 4px; }
+  .help { color: #5C6470; font-size: 14px; margin-top: 4px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -32,12 +32,6 @@
   <div class="help">So lange hört Windows nach dem Loslassen noch zu, damit die letzten Worte nicht verloren gehen.</div>
 </div>
 
-<div class="f">
-  <label class="l" for="label">Beschriftung oben</label>
-  <input type="text" id="label" placeholder="Diktieren">
-  <div class="help">Ein in BullDeck eingegebener Anzeigetext hat Vorrang.</div>
-</div>
-
 <script>
 let ws, ctx, settings = {};
 const $ = id => document.getElementById(id);
@@ -48,13 +42,11 @@ function fill() {
   $("mode").value = settings.mode || "hold";
   $("after").value = settings.afterMs ?? 600;
   $("afterText").textContent = secs($("after").value);
-  $("label").value = settings.label || "";
   $("afterBox").hidden = $("mode").value !== "hold";
 }
 
 $("mode").onchange = e => { settings.mode = e.target.value; save(); fill(); };
 $("after").oninput = e => { settings.afterMs = parseInt(e.target.value, 10); $("afterText").textContent = secs(e.target.value); save(); };
-$("label").oninput = e => { settings.label = e.target.value; save(); };
 
 // Wird von Stream Deck / OpenDeck / BullDeck aufgerufen
 function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {

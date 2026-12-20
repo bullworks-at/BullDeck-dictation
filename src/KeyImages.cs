@@ -25,10 +25,16 @@ public static class KeyImages
         // Hintergrund nur beim Zuhören; sonst durchsichtig, damit die in BullDeck eingestellte Farbe gilt
         if (v.Listening) sb.Append("<rect width='144' height='144' fill='").Append(Live).Append("'/>");
         string muted = v.Listening ? LiveMuted : Muted;
-        sb.Append(Text(Fit(v.Caption, 14), 72, 25, 19, muted, "600"));
-        sb.Append("<g transform='translate(45.6 33) scale(2.2)'>").Append(Icon(Fg, v.Listening ? Fg : Accent)).Append("</g>");
+        // Ohne Statuszeile nur das Symbol: groß wie die Emojis von Teams Control (98 px)
+        if (v.Status.Length == 0) sb.Append("<g transform='translate(23 23) scale(4.0833)'>").Append(Icon(Fg, v.Listening ? Fg : Accent)).Append("</g>");
+        else sb.Append("<g transform='translate(45.6 20) scale(2.2)'>").Append(Icon(Fg, v.Listening ? Fg : Accent)).Append("</g>");
         if (v.Status.Length > 0)
-            sb.Append(Text(Fit(v.Status, 11), 72, 124, v.Listening ? 24 : 18, v.Listening ? Fg : muted, v.Listening ? "700" : "600"));
+        {
+            // Schrift wie die Prozentzahl bei Sound Control „Lautstärke“: gleiche Größe, Höhe und Stärke
+            var status = Fit(v.Status, 11);
+            float size = status.Length <= 6 ? 30 : status.Length <= 9 ? 24 : 20;
+            sb.Append(Text(status, 72, 112, size, v.Listening ? Fg : muted, "700"));
+        }
         sb.Append("</svg>");
         return sb.ToString();
     }

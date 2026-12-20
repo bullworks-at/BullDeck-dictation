@@ -171,7 +171,7 @@ public class ControllerTests
         var s = DictationSettings.Parse(JsonNode.Parse("""{"mode":"toggle","afterMs":99999,"label":" Notiz "}""")!.AsObject());
         Assert.Equal(DictationMode.Toggle, s.Mode);
         Assert.Equal(DictationSettings.MaxAfterMs, s.AfterMs);
-        Assert.Equal("Notiz", s.Caption);
+        Assert.Equal("Diktieren", s.Caption);   // „label“ wird nicht mehr verwendet
         Assert.Equal("Mail", (s with { Title = "Mail" }).Caption);
 
         Assert.Equal(1200, DictationSettings.Parse(JsonNode.Parse("""{"afterMs":"1200"}""")!.AsObject()).AfterMs);
@@ -184,6 +184,6 @@ public class ControllerTests
         Assert.Equal(new KeyView(false, "Diktieren", "halten"), c.View(Hold));
         Assert.Equal("", c.View(Toggle).Status);
         await c.Press(Hold);
-        Assert.Equal(new KeyView(true, "Diktieren", "hört zu"), c.View(Hold));
+        Assert.Equal(new KeyView(true, "Diktieren", "An"), c.View(Hold));
     }
 }

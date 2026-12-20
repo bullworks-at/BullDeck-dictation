@@ -34,7 +34,7 @@ public sealed record DictationSettings(DictationMode Mode, int AfterMs, string L
     }
 
     /// <summary>Beschriftung der Taste: Anzeigetext aus BullDeck vor eigener Beschriftung vor „Diktieren“.</summary>
-    public string Caption => Title.Trim().Length > 0 ? Title.Trim() : Label.Length > 0 ? Label : "Diktieren";
+    public string Caption => Title.Trim().Length > 0 ? Title.Trim() : "Diktieren";   // „Label“ (frühere Beschriftung oben) wird nicht mehr verwendet
 }
 
 /// <summary>Was die Taste zeigt.</summary>
@@ -81,7 +81,7 @@ public sealed class DictationController
     public KeyView View(DictationSettings s)
     {
         bool on = Listening;
-        return new KeyView(on, s.Caption, on ? "hört zu" : s.Mode == DictationMode.Hold ? "halten" : "");
+        return new KeyView(on, s.Caption, on ? "An" : s.Mode == DictationMode.Hold ? "halten" : "");
     }
 
     /// <summary>Taste gedrückt.</summary>
