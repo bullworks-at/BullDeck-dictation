@@ -16,3 +16,4 @@ Windows-Diktieren per Taste. Kennung `com.github.bullworks-at.dictation`, Aktion
 - Tests: `tests/Dictation.Tests` (`test.bat`), mit `FakeKeyboard` und steuerbarer Uhr.
 - Ausprobieren: `Dictation.exe test`. Protokoll: `%LOCALAPPDATA%\bullworks-at\Dictation\dictation.log`.
 - Manifest-Bilder (`sdPlugin/imgs`) wurden aus dem SVG-Symbol in `KeyImages.Icon` erzeugt.
+- Hochladen und Release: `push.bat` (dieselbe Datei in allen BullDeck-Repos; Beschreibung in `bulldeck\CLAUDE.md`).

@@ -47,9 +47,8 @@ Pressing again during the tail time continues dictation without a break.
 
 ## Install
 
-Download `Dictation-<version>.streamDeckPlugin` from [Releases](https://github.com/bullworks-at/BullDeck-dictation/releases) and drop it onto the BullDeck window. In OpenDeck use *Plugins → Install from file*.
-
-If this repository sits next to BullDeck (`..\BullDeck-dictation`), BullDeck's `build.bat` builds the plugin as well.
+- **With the BullDeck setup:** run [BullDeck-Setup.exe](https://github.com/bullworks-at/bulldeck/releases/latest/download/BullDeck-Setup.exe) and tick "Dictation" in the plugin list. If BullDeck is already installed, just run the setup again; it also updates the plugins.
+- **By hand:** download `Dictation-<version>.streamDeckPlugin` from the [releases](https://github.com/bullworks-at/BullDeck-dictation/releases) and drop it onto the BullDeck window. With the Stream Deck app installed, double-click it; in OpenDeck use *Plugins → Install from file*.
 
 ## Build and test
 
@@ -58,7 +57,11 @@ dotnet publish Dictation.csproj -c Release -o out/com.github.bullworks-at.dictat
 dotnet test tests/Dictation.Tests/Dictation.Tests.csproj
 ```
 
-`pack.ps1` builds and packs the plugin as a `.streamDeckPlugin`, `test.bat` runs the tests. The tests press no real keys. They check:
+- `pack.ps1` builds and packs the plugin as a `.streamDeckPlugin`, `test.bat` runs the tests.
+- If this repository sits next to BullDeck (`..\BullDeck-dictation`), BullDeck's `build.bat` builds the plugin as well.
+- `push.bat` uploads changes, optionally bumps the version and then offers to publish a release. For every published release GitHub runs the tests and attaches the package.
+
+The tests press no real keys. They check:
 - hold and release with tail time
 - minimum time on a short tap
 - pressing again during the tail time
