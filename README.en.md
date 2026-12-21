@@ -4,6 +4,8 @@
 
 A plugin in the **Stream Deck plugin format** for [BullDeck](https://github.com/bullworks-at/bulldeck) and OpenDeck (Windows). While you hold the key, **Windows dictation** is running and your speech is typed wherever the cursor currently is – Word, mail, browser, Teams and so on.
 
+**Windows only** (10/11).
+
 | Action | What it does | What the key shows |
 |---|---|---|
 | **Dictate** | hold → Windows listens, release → dictation ends (optional: press to start, press again to stop) | microphone with text lines; red background and „An“ (listening) while active |

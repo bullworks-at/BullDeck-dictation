@@ -4,6 +4,8 @@
 
 Ein Plugin im **Stream-Deck-Plugin-Format** für [BullDeck](https://github.com/bullworks-at/bulldeck) und OpenDeck (Windows). Solange du die Taste gedrückt hältst, läuft das **Diktieren von Windows**, und der gesprochene Text erscheint dort, wo gerade der Cursor steht: in Word, im Mailprogramm, im Browser, in Teams usw.
 
+**Läuft nur unter Windows** (10/11).
+
 | Aktion | Was sie macht | Was die Taste zeigt |
 |---|---|---|
 | **Diktieren** | gedrückt halten → Windows hört zu, loslassen → Diktieren endet (wahlweise: drücken startet, nochmal drücken beendet) | Mikrofon mit Textzeilen; beim Zuhören roter Hintergrund und „An“ |
