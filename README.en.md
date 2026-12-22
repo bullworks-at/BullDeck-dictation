@@ -71,6 +71,10 @@ The tests press no real keys. They check:
 - settings
 - key image
 
+## Privacy
+
+The plugin **collects no data**, contains no statistics or telemetry and **transmits nothing** – neither to me (the developer, bullworks-at) nor to any other web service. It only presses Win+H; speech recognition is Windows' own. Whether Windows uses Microsoft online services for it is a Windows setting (Privacy → Speech).
+
 ## License
 
 PolyForm Strict 1.0.0 – see [LICENSE](LICENSE), © 2026 bullworks-at. Noncommercial use is permitted; modifying and redistributing are not.
